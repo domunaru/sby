@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapoer Kecombrang Sby - Seafood Autentik Surabaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #c9a227;
+            --accent: #e74c3c;
+            --light: #f8f6f0;
+            --dark: #0f172a;
+            --ocean: #006d77;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--ocean), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ocean);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--ocean);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+                        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8f6f0' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Floating Elements */
+        .floating-crabs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .crab {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: swim 20s linear infinite;
+        }
+
+        @keyframes swim {
+            0% { transform: translateX(-100px) rotate(0deg); }
+            100% { transform: translateX(calc(100vw + 100px)) rotate(360deg); }
+        }
+
+        /* About Section */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--ocean);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: white;
+            position: relative;
+        }
+
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light);
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--ocean);
+            background: transparent;
+            color: var(--ocean);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--ocean);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .menu-card-image {
+            height: 220px;
+            background: linear-gradient(135deg, #ddd, #bbb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .price {
+            color: var(--ocean);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .rating {
+            color: var(--secondary);
+        }
+
+        .order-btn {
+            background: var(--ocean);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .order-btn:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Promo Section */
+        .promo-section {
+            background: linear-gradient(135deg, var(--primary), var(--ocean));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-section::before {
+            content: '🦀';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: -50px;
+            right: -50px;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .promo-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .promo-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .promo-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .promo-card p {
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--ocean), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .testimonial-author h4 {
+            color: var(--primary);
+        }
+
+        .testimonial-author span {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--ocean);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--ocean);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                transition: 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about,
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Special Badge */
+        .halal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #2ecc71;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <div class="logo-icon">🦀</div>
+            <div class="logo-text">
+                Dapoer Kecombrang
+                <span>Surabaya</span>
+            </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#promo">Promo</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-crabs">
+            <div class="crab" style="top: 20%; animation-delay: 0s;">🦀</div>
+            <div class="crab" style="top: 60%; animation-delay: 5s;">🦐</div>
+            <div class="crab" style="top: 40%; animation-delay: 10s;">🦑</div>
+            <div class="crab" style="top: 80%; animation-delay: 15s;">🐙</div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">⭐ Oleh-Oleh Istimewa yang Viral di Surabaya</div>
+            <h1>Kepiting Anti Zonk<br>Autentik Surabaya</h1>
+            <p>Rasakan sensasi seafood premium dengan bumbu kecombrang khas yang membuat ketagihan. Fresh, Halal, dan Selalu Dijamin Puas!</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">🍽️ Lihat Menu</a>
+                <a href="https://wa.me/6281234567890" class="btn btn-outline" target="_blank">📱 Pesan Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="about-image fade-in">
+            <img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=800" alt="Dapoer Kecombrang">
+        </div>
+        <div class="about-text fade-in">
+            <div class="section-subtitle">Tentang Kami</div>
+            <h2 class="section-title">Tradisi Rasa Sejak 2015</h2>
+            <p>Dapoer Kecombrang Surabaya hadir membawa cita rasa seafood autentik dengan sentuhan bumbu kecombrang yang khas. Kami memulai perjalanan dari dapur rumahan yang kini telah menjadi destinasi kuliner wajib bagi pecinta seafood di Surabaya.</p>
+            <p>Setiap hidangan kami olah dengan penuh cinta menggunakan bahan-bahan segar pilihan dan resep turun-temurun yang terjaga keasliannya. <strong>"Kepiting Anti Zonk"</strong> bukan sekadar tagline, tapi janji kami untuk selalu memberikan yang terbaik.</p>
+            
+            <div class="halal-badge">✓ 100% Halal Certified</div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🦀</div>
+                    <h4>Fresh Daily</h4>
+                    <p>Seafood segar setiap hari</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h4>Chef Berpengalaman</h4>
+                    <p>Tim ahli seafood</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h4>Free Ongkir</h4>
+                    <p>Ke seluruh Surabaya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu-section" id="menu">
+        <div class="menu-header fade-in">
+            <div class="section-subtitle">Menu Favorit</div>
+            <h2 class="section-title">Pilihan Hidangan Spesial</h2>
+            <p>Dari kepiting legendaris hingga paket bukber keluarga</p>
+        </div>
+
+        <div class="menu-tabs fade-in">
+            <button class="tab-btn active" onclick="filterMenu('all')">Semua</button>
+            <button class="tab-btn" onclick="filterMenu('kepiting')">Kepiting</button>
+            <button class="tab-btn" onclick="filterMenu('paket')">Paket</button>
+            <button class="tab-btn" onclick="filterMenu('lainnya')">Lainnya</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Promo Section -->
+    <section class="section promo-section" id="promo">
+        <div class="fade-in">
+            <div class="section-subtitle" style="color: var(--secondary);">Penawaran Spesial</div>
+            <h2 class="section-title" style="color: white;">Flash Sale Ramadhan! 🌙</h2>
+            <p style="opacity: 0.9; max-width: 600px; margin: 0 auto;">Berlaku s/d Minggu 15 Maret 2026. Jangan sampai kehabisan!</p>
+            
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <h3>10%</h3>
+                    <p>Diskon spesial untuk pemesanan di atas Rp 850.000</p>
+                </div>
+                <div class="promo-card">
+                    <h3>FREE</h3>
+                    <p>Ongkir ke seluruh kota di Pulau Jawa</p>
+                </div>
+                <div class="promo-card">
+                    <h3>5 Orang</h3>
+                    <p>Paket Bukber lengkap hanya Rp 500.000</p>
+                </div>
+                <div class="promo-card">
+                    <h3>BONUS</h3>
+                    <p>Kecombrang sambal untuk setiap pembelian 2 kepiting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="testimonials">
+        <div class="section-header fade-in" style="text-align: center;">
+            <div class="section-subtitle">Testimoni</div>
+            <h2 class="section-title">Apa Kata Mereka?</h2>
+        </div>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="avatar">AS</div>
+                    <div class="testimonial-author">
+                        <h4>Ahmad Santoso</h4>
+                        <span>Food Blogger</span>
+                    </div>
+                </div>
+                <p>"Kepitingnya benar-benar anti zonk! Dagingnya tebal dan bumbu kecombrangnya meresap sempurna. Recommended banget untuk oleh-oleh."</p>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+            
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="avatar">MW</div>
+                    <div class="testimonial-author">
+                        <h4>Maya Wijaya</h4>
+                        <span>Repeat Customer</span>
+                    </div>
+                </div>
+                <p>"Sudah 5 kali order paket bukbernya untuk kantor. Porsinya pas, rasanya konsisten, dan pengiriman selalu on time. The best!"</p>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+            
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="avatar">RD</div>
+                    <div class="testimonial-author">
+                        <h4>Reza Darmawan</h4>
+                        <span>Surabaya Foodies</span>
+                    </div>
+                </div>
+                <p>"Free ongkir ke Jakarta adalah game changer. Bisa kirim oleh-oleh buat keluarga tanpa khawatir ongkir mahal. Packagingnya juga aman banget."</p>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="contact-info fade-in">
+            <div class="section-subtitle">Hubungi Kami</div>
+            <h2 class="section-title">Mau Pesan atau Tanya-Tanya?</h2>
+            <p>Tim kami siap melayani Anda dengan senang hati. Hubungi kami untuk reservasi, pemesanan catering, atau sekadar tanya-tanya menu.</p>
+            
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                    <h4>Alamat</h4>
+                    <p>Jl. Kecombrang No. 88, Surabaya, Jawa Timur</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div>
+                    <h4>WhatsApp</h4>
+                    <p>0812-3456-7890 (Fast Response)</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">⏰</div>
+                <div>
+                    <h4>Jam Operasional</h4>
+                    <p>Senin - Minggu: 10.00 - 21.00 WIB</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div>
+                    <h4>Email</h4>
+                    <p>hello@dapoerkecombrang.id</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-form fade-in">
+            <h3>Kirim Pesan</h3>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" placeholder="08xx-xxxx-xxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Pesan / Pesanan</label>
+                    <textarea rows="4" placeholder="Tulis pesan atau detail pesanan Anda..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Kirim via WhatsApp →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Dapoer Kecombrang</h4>
+                <p>Menyajikan seafood autentik Surabaya dengan cinta dan kualitas terbaik sejak 2015.</p>
+                <div class="social-links">
+                    <a href="#">📸</a>
+                    <a href="#">📘</a>
+                    <a href="#">🎵</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Menu Populer</h4>
+                <p><a href="#">Kepiting Anti Zonk</a></p>
+                <p><a href="#">Paket Bukber 5 Orang</a></p>
+                <p><a href="#">Udang Kecombrang</a></p>
+                <p><a href="#">Cumi Saus Padang</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Layanan</h4>
+                <p><a href="#">Dine In</a></p>
+                <p><a href="#">Delivery</a></p>
+                <p><a href="#">Catering</a></p>
+                <p><a href="#">Oleh-oleh Packaging</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Dapatkan info promo dan menu baru langsung di inbox Anda.</p>
+                <form style="margin-top: 1rem;">
+                    <input type="email" placeholder="Email Anda" style="padding: 0.8rem; border-radius: 5px; border: none; width: 100%; margin-bottom: 0.5rem;">
+                    <button style="padding: 0.8rem; background: var(--secondary); border: none; border-radius: 5px; color: var(--dark); font-weight: 600; cursor: pointer; width: 100%;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dapoer Kecombrang Surabaya. All rights reserved. | Made with 🦀 in Surabaya</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Data
+        const menuItems = [
+            {
+                id: 1,
+                name: "Kepiting Anti Zonk",
+                category: "kepiting",
+                price: "Rp 350.000",
+                description: "Kepiting segar dengan bumbu kecombrang spesial, jaminan daging tebal dan manis!",
+                image: "🦀",
+                badge: "BEST SELLER",
+                rating: 5.0
+            },
+            {
+                id: 2,
+                name: "Paket Bukber 5 Orang",
+                category: "paket",
+                price: "Rp 500.000",
+                description: "Paket lengkap: Kepiting, udang, cumi, sayur, nasi & minuman. Mewah super murah!",
+                image: "🍱",
+                badge: "FLASH SALE",
+                rating: 4.9
+            },
+            {
+                id: 3,
+                name: "Udang Kecombrang",
+                category: "lainnya",
+                price: "Rp 180.000",
+                description: "Udang besar segar dengan sambal kecombrang pedas manis yang menggugah selera.",
+                image: "🦐",
+                badge: null,
+                rating: 4.8
+            },
+            {
+                id: 4,
+                name: "Cumi Saus Padang",
+                category: "lainnya",
+                price: "Rp 160.000",
+                description: "Cumi-cumi segar dengan saus Padang kental dan bumbu meresap hingga ke dalam.",
+                image: "🦑",
+                badge: "POPULAR",
+                rating: 4.8
+            },
+            {
+                id: 5,
+                name: "Kepiting Jumbo Premium",
+                category: "kepiting",
+                price: "Rp 650.000",
+                description: "Kepiting jumbo pilihan dengan telur dan daging super tebal. Untuk pengalaman premium!",
+                image: "🦀",
+                badge: "PREMIUM",
+                rating: 5.0
+            },
+            {
+                id: 6,
+                name: "Paket Keluarga 10 Orang",
+                category: "paket",
+                price: "Rp 1.350.000",
+                description: "Hemat 10%! Kombinasi lengkap seafood untuk acara keluarga besar atau arisan.",
+                image: "🍽️",
+                badge: "DISCOUNT 10%",
+                rating: 4.9
+            }
+        ];
+
+        // Render Menu
+        function renderMenu(items) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = items.map(item => `
+                <div class="menu-card" data-category="${item.category}">
+                    ${item.badge ? `<div class="menu-card-badge">${item.badge}</div>` : ''}
+                    <div class="menu-card-image">${item.image}</div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-header">
+                            <h3>${item.name}</h3>
+                            <span class="price">${item.price}</span>
+                        </div>
+                        <p>${item.description}</p>
+                        <div class="menu-card-footer">
+                            <span class="rating">${'⭐'.repeat(Math.floor(item.rating))} ${item.rating}</span>
+                            <button class="order-btn" onclick="orderNow('${item.name}')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Menu
+        function filterMenu(category) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'Semua')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter items
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+            
+            // Animate transition
+            const grid = document.getElementById('menuGrid');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                renderMenu(filtered);
+                grid.style.transition = 'all 0.5s';
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        // Order Function
+        function orderNow(itemName) {
+            const message = `Halo Dapoer Kecombrang! Saya mau pesan ${itemName}`;
+            window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Initialize
+        renderMenu(menuItems);
+
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const name = e.target.querySelector('input[type="text"]').value;
+            const phone = e.target.querySelector('input[type="tel"]').value;
+            const message = e.target.querySelector('textarea').value;
+            
+            const waMessage = `Halo Dapoer Kecombrang!%0A%0ANama: ${name}%0ANo WA: ${phone}%0APesan: ${message}`;
+            window.open(`https://wa.me/6281234567890?text=${waMessage}`, '_blank');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
